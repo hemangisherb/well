@@ -1,0 +1,1578 @@
+/* ==========================================================================
+   The Wellness Herb — CravBook-Inspired Design System
+   Shared stylesheet applied across landing, sales, blog, category,
+   download, and admin pages.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Exact CravBook Core Palette */
+  --cb-ink: #1a1a1a;
+  --cb-ink-alt: #222b24;
+  --cb-muted: #5a5a5a;
+  --cb-muted-sage: #5a6b5e;
+  --cb-muted-nav: #59675e;
+  --cb-green: #1d4a2e;
+  --cb-green-hov: #244b35;
+  --cb-emerald: #0e8a5f;
+  --cb-emerald-soft: #2e9e6b;
+  --cb-sage: #f5f7f0;
+  --cb-sage2: #eff3e6;
+  --cb-vt-bg: #fbfaf6;
+  --cb-white: #ffffff;
+  --cb-cream-btn: #f5f3e8;
+  --cb-peach: #f4e2d2;
+  --cb-line: #e7e4da;
+  --cb-line-soft: #e3e8dc;
+  --cb-gold: #b78b51;
+  --cb-star: #ffc53d;
+  --cb-mint: #e7f4ec;
+  --cb-olive: #2a3319;
+  --cb-olive2: #6b7c2e;
+  --cb-warn-red: #b3563f;
+
+  /* Shadows & Radii */
+  --cb-shadow: 0 18px 55px rgba(29, 74, 46, .10);
+  --cb-shadow-sm: 0 10px 30px rgba(29, 74, 46, .06);
+  --cb-shadow-card: 0 12px 32px rgba(38, 56, 45, .08);
+  --cb-shadow-float: 0 12px 32px rgba(38, 56, 45, .18);
+  --cb-shadow-book: 14px 20px 32px rgba(38, 56, 45, .19);
+  --cb-radius: 16px;
+  --cb-radius-lg: 22px;
+  --cb-radius-xl: 28px;
+  --cb-radius-btn: 10px;
+  --cb-max: 1160px;
+
+  /* Typography */
+  --cb-font: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cb-serif-logo: Georgia, 'Times New Roman', serif;
+
+  /* Map legacy page custom properties to CravBook tokens */
+  --ink: var(--cb-ink);
+  --ink-2: #3d4a41;
+  --ink-3: var(--cb-muted);
+  --body: #3d4a41;
+  --muted: var(--cb-muted);
+  --bg: var(--cb-white);
+  --bg-soft: var(--cb-sage);
+  --bg-deep: var(--cb-olive);
+  --bg-deep2: var(--cb-green);
+  --cream: var(--cb-sage);
+  --cream2: var(--cb-sage2);
+  --sand: var(--cb-sage2);
+  --soft: var(--cb-sage);
+  --sage: var(--cb-sage);
+  --paper: var(--cb-white);
+  --card: var(--cb-white);
+  --line: var(--cb-line);
+  --green: var(--cb-green);
+  --green-2: var(--cb-emerald);
+  --green2: var(--cb-emerald);
+  --dark-green: var(--cb-green);
+  --greendk: var(--cb-green-hov);
+  --emerald: var(--cb-emerald);
+  --lime: var(--cb-emerald);
+  --lime-soft: var(--cb-mint);
+  --gold: var(--cb-gold);
+  --gold-soft: #f5f3e8;
+  --berry: var(--cb-green);
+  --berry-soft: var(--cb-mint);
+  --teal: var(--cb-emerald);
+  --teal-soft: var(--cb-mint);
+  --cta: var(--cb-green);
+  --cta-hover: var(--cb-green-hov);
+  --cta-ink: #ffffff;
+  --accent: var(--cb-green);
+  --accent-dark: var(--cb-green-hov);
+  --rust: var(--cb-green);
+  --rustdk: var(--cb-green-hov);
+  --ok: var(--cb-emerald);
+  --ok-soft: var(--cb-mint);
+  --warn: #8a6421;
+  --warn-soft: #f5f3e8;
+  --shadow: var(--cb-shadow);
+  --shadow-lg: 0 22px 60px rgba(29, 74, 46, .14);
+}
+
+/* Base typography reset for all themed pages */
+html {
+  scroll-behavior: smooth;
+}
+
+body.cb-themed {
+  font-family: var(--cb-font) !important;
+  color: var(--cb-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.cb-themed h1,
+body.cb-themed h2,
+body.cb-themed h3,
+body.cb-themed h4,
+body.cb-themed .serif,
+body.cb-themed .sec-h2,
+body.cb-themed .sec-title,
+body.cb-themed .h2 {
+  font-family: var(--cb-font) !important;
+  letter-spacing: -0.02em;
+}
+
+body.cb-themed h1,
+body.cb-themed h2,
+body.cb-themed .sec-h2,
+body.cb-themed .sec-title,
+body.cb-themed .h2 {
+  font-weight: 800;
+}
+
+body.cb-themed h1 em,
+body.cb-themed h2 em,
+body.cb-themed .serif em {
+  font-style: normal;
+  color: var(--cb-emerald);
+}
+
+body.cb-themed button,
+body.cb-themed input,
+body.cb-themed textarea,
+body.cb-themed select {
+  font-family: var(--cb-font);
+}
+
+/* ==========================================================================
+   Shared CravBook Chrome: Announcement Bar, Header, Wordmark, Ticker
+   ========================================================================== */
+
+.cb-announce,
+body.cb-themed .announce,
+body.cb-themed .topbar,
+body.cb-themed .band {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  padding: 9px 16px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  border-bottom: none !important;
+  line-height: 1.4 !important;
+}
+
+body.cb-themed .announce b,
+body.cb-themed .topbar b,
+body.cb-themed .band b,
+.cb-announce b {
+  color: #e7f4ec !important;
+  font-weight: 800;
+}
+
+body.cb-themed .announce s,
+.cb-announce s {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Sticky 3-Column CravBook Header */
+.cb-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(231, 228, 218, 0.85) !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.cb-header-in {
+  max-width: min(var(--cb-max), calc(100% - 44px));
+  margin: 0 auto;
+  height: 74px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.cb-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-self: start;
+}
+
+.cb-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cb-muted-nav);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.cb-nav a:hover {
+  color: var(--cb-green);
+}
+
+.cb-logo {
+  font-family: var(--cb-serif-logo) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 19px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--cb-ink) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  justify-self: center;
+  line-height: 1;
+}
+
+.cb-logo span {
+  color: var(--cb-green) !important;
+}
+
+.cb-nav-cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  padding: 12px 20px !important;
+  border-radius: var(--cb-radius-btn) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.16s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.cb-nav-cta:hover {
+  background: var(--cb-green-hov) !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .cb-header-in {
+    max-width: calc(100% - 32px);
+    height: 64px;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+  .cb-nav {
+    display: none;
+  }
+  .cb-logo {
+    justify-self: start;
+    font-size: 14.5px !important;
+    letter-spacing: 0.10em !important;
+  }
+  .cb-nav-cta {
+    padding: 9px 14px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Marquee Ticker Strip */
+.cb-ticker {
+  background: #ffffff;
+  border-bottom: 1px solid var(--cb-line);
+  overflow: hidden;
+  padding: 11px 0;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.cb-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  animation: cb-tick 34s linear infinite;
+  will-change: transform;
+}
+
+.cb-ticker:hover .cb-ticker-track {
+  animation-play-state: paused;
+}
+
+.cb-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cb-ink);
+  padding: 0 22px;
+  letter-spacing: 0.01em;
+}
+
+.cb-ticker-item::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cb-emerald);
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+@keyframes cb-tick {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-ticker-track { animation: none; }
+}
+
+/* Tilted CravBook Hero Corner Badges */
+.cb-hero-badges {
+  position: relative;
+}
+
+.cb-badge-tl {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  background: var(--cb-emerald);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  padding: 9px 13px;
+  border-radius: 12px;
+  text-align: center;
+  transform: rotate(-7deg);
+  box-shadow: 0 10px 24px rgba(14, 138, 95, 0.28);
+  pointer-events: none;
+}
+
+.cb-badge-tr {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 6;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--cb-green);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transform: rotate(8deg);
+  box-shadow: 0 12px 28px rgba(29, 74, 46, 0.30);
+  pointer-events: none;
+}
+
+.cb-badge-tr small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .cb-badge-tl {
+    top: 10px;
+    left: 10px;
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+  .cb-badge-tr {
+    top: 8px;
+    right: 10px;
+    width: 64px;
+    height: 64px;
+    font-size: 13px;
+  }
+  .cb-badge-tr small {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================================================
+   LANDING / SALES PAGES (sale1, index, home-main, sale2, sale3, sale4)
+   ========================================================================== */
+
+body.cb-landing {
+  background: var(--cb-white) !important;
+  color: var(--cb-ink) !important;
+}
+
+/* Top sticky wrapper shouldn't fight header */
+body.cb-landing .top-sticky {
+  position: relative !important;
+  top: auto !important;
+  z-index: 45;
+}
+
+/* Hero radial sage glow matching CravBook */
+body.cb-landing .hero {
+  background: radial-gradient(circle at 22% 30%, #eff3e6 0%, rgba(239, 243, 230, 0) 68%), #ffffff !important;
+  border-bottom: 1px solid var(--cb-line);
+}
+
+body.cb-landing .eyebrow,
+body.cb-landing .kicker {
+  color: var(--cb-emerald) !important;
+  background: transparent !important;
+  border: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+}
+
+body.cb-landing .hero h1 {
+  color: var(--cb-ink) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+}
+
+body.cb-landing .hero-sub {
+  color: var(--cb-muted) !important;
+  line-height: 1.68 !important;
+}
+
+body.cb-landing .urgency-line {
+  background: var(--cb-mint) !important;
+  color: var(--cb-green) !important;
+  border: 1px solid rgba(46, 158, 107, 0.35) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+}
+
+body.cb-landing .xmas-badge,
+body.cb-landing .badge-best {
+  background: var(--cb-mint) !important;
+  color: var(--cb-green) !important;
+  border: 1px solid rgba(46, 158, 107, 0.4) !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+/* Checkmarks */
+body.cb-landing .check-ic,
+body.cb-landing .ck {
+  background: var(--cb-mint) !important;
+  color: var(--cb-emerald) !important;
+  border-radius: 50% !important;
+  font-weight: 800 !important;
+}
+
+/* Prices & Savings pills */
+body.cb-landing .price-now,
+body.cb-landing .buy-box .bb-price b,
+body.cb-landing .heroprice .now,
+body.cb-landing .pricebox .now,
+body.cb-landing .pricerow .now {
+  color: var(--cb-green) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+body.cb-landing .price-was,
+body.cb-landing .heroprice .was,
+body.cb-landing .pricebox .was {
+  color: #899188 !important;
+}
+
+body.cb-landing .price-save,
+body.cb-landing .heroprice .save,
+body.cb-landing .pricebox .save,
+body.cb-landing .inc-free,
+body.cb-landing .stack-row.free .val,
+body.cb-landing .save {
+  background: var(--cb-emerald) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Rating proof pill matching CravBook */
+body.cb-landing .hero-proof,
+body.cb-landing .cw-rating {
+  background: var(--cb-sage) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 99px !important;
+  padding: 7px 15px !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+body.cb-landing .stars,
+body.cb-landing .cw-stars,
+body.cb-landing .cw-card-stars,
+body.cb-landing .trust-star {
+  color: var(--cb-emerald) !important;
+}
+
+body.cb-landing .vr-stars {
+  color: var(--cb-star) !important;
+}
+
+/* Countdown timer strip — CravBook emerald gradient */
+body.cb-landing .offer-timer {
+  background: linear-gradient(135deg, #1d4a2e, #0e8a5f) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px rgba(29, 74, 46, 0.22) !important;
+}
+
+body.cb-landing .offer-timer .ot-time {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+body.cb-landing .offer-timer .ot-copy,
+body.cb-landing .offer-timer .ot-copy strong,
+body.cb-landing .offer-timer .ot-copy span {
+  color: #ffffff !important;
+}
+
+/* Primary Buttons — Forest Green #1d4a2e (NO orange!) */
+body.cb-landing .btn,
+body.cb-landing .btn-cta,
+body.cb-landing button.btn,
+body.cb-landing a.btn {
+  border-radius: var(--cb-radius-btn) !important;
+  font-family: var(--cb-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.cb-landing .btn-cta,
+body.cb-landing a.btn:not(.btn-ghost):not(.hc-arrow):not(.car-arrow):not(.cw-arrow):not(.vr-arrow) {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  border-color: var(--cb-green) !important;
+  box-shadow: 0 10px 24px rgba(29, 74, 46, 0.22) !important;
+}
+
+body.cb-landing .btn-cta:hover,
+body.cb-landing a.btn:not(.btn-ghost):hover {
+  background: var(--cb-green-hov) !important;
+  border-color: var(--cb-green-hov) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(29, 74, 46, 0.28) !important;
+}
+
+body.cb-landing .btn-ghost {
+  background: #ffffff !important;
+  color: var(--cb-green) !important;
+  border: 1.5px solid var(--cb-line) !important;
+  box-shadow: none !important;
+}
+
+body.cb-landing .btn-ghost:hover {
+  background: var(--cb-sage) !important;
+  border-color: var(--cb-green) !important;
+}
+
+/* Hero Book Frame */
+body.cb-landing .hero-book,
+body.cb-landing .car-frame {
+  border-radius: var(--cb-radius) !important;
+  background: var(--cb-sage) !important;
+  border: 1px solid var(--cb-line) !important;
+  box-shadow: var(--cb-shadow) !important;
+  overflow: hidden;
+}
+
+/* Sale1 / home-main Section Alternating Rhythm */
+body.cb-landing .stats {
+  background: #ffffff !important;
+  border-block: 1px solid var(--cb-line) !important;
+}
+
+body.cb-landing .stat b,
+body.cb-landing .stats .n {
+  color: var(--cb-ink) !important;
+  font-weight: 800 !important;
+}
+
+body.cb-landing .stat span,
+body.cb-landing .stats .l {
+  color: var(--cb-muted) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+body.cb-landing .stat + .stat {
+  border-left-color: var(--cb-line) !important;
+}
+
+body.cb-landing section.bg-soft,
+body.cb-landing section.soft,
+body.cb-landing section.cream,
+body.cb-landing .cw-section-bg {
+  background: var(--cb-sage) !important;
+}
+
+body.cb-landing section#price.bg-soft {
+  background: var(--cb-sage2) !important;
+}
+
+body.cb-landing .vr-section {
+  background: var(--cb-vt-bg) !important;
+  border-block: 1px solid var(--cb-line);
+}
+
+/* Cards & Surfaces */
+body.cb-landing .pain-card,
+body.cb-landing .ch-card,
+body.cb-landing .sample-card,
+body.cb-landing .how-card,
+body.cb-landing .star-card,
+body.cb-landing .rate-panel,
+body.cb-landing .cw-review-card,
+body.cb-landing .vm-card,
+body.cb-landing .chap-card,
+body.cb-landing .prod-card,
+body.cb-landing .rev-card,
+body.cb-landing .recipe-card,
+body.cb-landing .rcat,
+body.cb-landing .pricebox {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cb-shadow-sm) !important;
+}
+
+body.cb-landing .sample-card {
+  border-radius: 24px !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body.cb-landing .pain-card .pain-x {
+  background: rgba(179, 86, 63, 0.12) !important;
+  color: var(--cb-warn-red) !important;
+}
+
+body.cb-landing .ch-tag,
+body.cb-landing .pill,
+body.cb-landing .card-tag,
+body.cb-landing .s-chapter {
+  background: var(--cb-mint) !important;
+  color: var(--cb-green) !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+body.cb-landing .goal-tab {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line) !important;
+  color: var(--cb-ink) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+body.cb-landing .goal-tab[aria-selected="true"],
+body.cb-landing .goal-tab:hover {
+  background: var(--cb-green) !important;
+  border-color: var(--cb-green) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing .how-card .how-n {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  border-radius: 50% !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+}
+
+/* Buy Box / Bundle Offer Card — CravBook featured white 28px card */
+body.cb-landing .buy-box,
+body.cb-landing .buybox {
+  background: #ffffff !important;
+  border: 1.5px dashed var(--cb-emerald-soft) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body.cb-landing .stack {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cb-shadow-sm) !important;
+}
+
+body.cb-landing .stack-row {
+  border-bottom-color: var(--cb-line) !important;
+}
+
+/* CravBook Dark Olive Contrast Band (bg-deep #1: Flavour-Mixing Formula) */
+body.cb-landing section.bg-deep:not(:has(.final)) {
+  background: var(--cb-olive) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) h2,
+body.cb-landing section.bg-deep:not(:has(.final)) h3,
+body.cb-landing section.bg-deep:not(:has(.final)) b,
+body.cb-landing section.bg-deep:not(:has(.final)) strong {
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .kicker {
+  color: #d4e1d2 !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) p,
+body.cb-landing section.bg-deep:not(:has(.final)) span {
+  color: #e6ede4 !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .steps li,
+body.cb-landing section.bg-deep:not(:has(.final)) .inc-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 18px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .step-n {
+  background: var(--cb-olive2) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .inc-free {
+  background: var(--cb-olive2) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .btn-cta {
+  background: var(--cb-cream-btn) !important;
+  color: var(--cb-green) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.cb-landing section.bg-deep:not(:has(.final)) .btn-cta:hover {
+  background: #ffffff !important;
+}
+
+/* CravBook Deep Forest-Green Final CTA Band */
+body.cb-landing section.bg-deep:has(.final),
+body.cb-landing section.final,
+body.cb-landing .final-cta {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) h2,
+body.cb-landing section.final h2,
+body.cb-landing section.bg-deep:has(.final) b {
+  color: #ffffff !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) .kicker,
+body.cb-landing section.final .kicker {
+  color: #d4e1d2 !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) p,
+body.cb-landing section.final p,
+body.cb-landing section.bg-deep:has(.final) .micro,
+body.cb-landing section.bg-deep:has(.final) .cta-proof {
+  color: #e0e9df !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) .stars {
+  color: var(--cb-star) !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) .badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) .btn-cta,
+body.cb-landing section.final .btn-cta {
+  background: #ffffff !important;
+  color: var(--cb-green) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.cb-landing section.bg-deep:has(.final) .btn-cta:hover,
+body.cb-landing section.final .btn-cta:hover {
+  background: var(--cb-cream-btn) !important;
+}
+
+body.cb-landing .final-recap {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+}
+
+/* Video Testimonial Cards & Carousel Controls */
+body.cb-landing .vr-card {
+  border-radius: 22px !important;
+  box-shadow: 0 14px 34px rgba(38, 56, 45, 0.18) !important;
+}
+
+body.cb-landing .vr-arrow,
+body.cb-landing .cw-arrow,
+body.cb-landing .hc-arrow,
+body.cb-landing .car-arrow {
+  background: #ffffff !important;
+  color: var(--cb-green) !important;
+  border: 1px solid var(--cb-line) !important;
+  box-shadow: 0 8px 20px rgba(29, 74, 46, 0.08) !important;
+}
+
+body.cb-landing .vr-arrow:hover,
+body.cb-landing .cw-arrow:hover,
+body.cb-landing .hc-arrow:hover,
+body.cb-landing .car-arrow:hover {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  border-color: var(--cb-green) !important;
+}
+
+body.cb-landing .cw-dot {
+  background: #cfd8d3 !important;
+  transition: all 0.2s ease;
+}
+
+body.cb-landing .cw-dot.is-active {
+  background: var(--cb-green) !important;
+  width: 24px !important;
+  border-radius: 99px !important;
+}
+
+/* FAQ Accordion — clean CravBook hairline dividers */
+body.cb-landing .faq details,
+body.cb-landing .faq-list details {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--cb-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cb-landing .faq summary,
+body.cb-landing .faq-list summary {
+  color: var(--cb-ink) !important;
+  font-weight: 700 !important;
+}
+
+body.cb-landing .faq summary::after,
+body.cb-landing .faq-list summary::after {
+  color: var(--cb-green) !important;
+}
+
+/* CravBook Continuous Forest-Green Footer */
+body.cb-landing footer {
+  background: var(--cb-green) !important;
+  color: #d2ddd2 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.cb-landing footer b,
+body.cb-landing footer strong,
+body.cb-landing footer h4,
+body.cb-landing footer .flogo {
+  color: #ffffff !important;
+}
+
+body.cb-landing footer a {
+  color: #e6ede4 !important;
+}
+
+body.cb-landing footer a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+body.cb-landing footer .disclaimer {
+  color: #b9c8ba !important;
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Sale2 & Sale3 Specific Polish */
+body.cb-landing .cw-section-bg .cw-review-card {
+  border-radius: 24px !important;
+}
+
+body.cb-landing .pricebox {
+  border: 1.5px dashed var(--cb-emerald-soft) !important;
+  border-radius: 24px !important;
+  padding: 28px !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body.cb-landing .herotimer,
+body.cb-landing .otimer {
+  background: linear-gradient(135deg, #1d4a2e, #0e8a5f) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  border: none !important;
+  padding: 10px 18px !important;
+}
+
+body.cb-landing .herotimer *,
+body.cb-landing .otimer * {
+  color: #ffffff !important;
+}
+
+body.cb-landing .hl {
+  color: var(--cb-emerald) !important;
+  background: none !important;
+}
+
+/* CravBook Floating Glass Pill Sticky Bar on Desktop */
+@media (min-width: 681px) {
+  body.cb-landing .sticky-bar {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 18px !important;
+    transform: translate(-50%, 140%) !important;
+    width: min(700px, calc(100% - 36px)) !important;
+    max-width: 700px !important;
+    border-radius: 99px !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--cb-line) !important;
+    box-shadow: var(--cb-shadow-float) !important;
+    padding: 10px 14px 10px 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    transition: transform 0.28s ease !important;
+  }
+  body.cb-landing .sticky-bar.show {
+    transform: translate(-50%, 0) !important;
+  }
+  body.cb-landing .sticky-bar .btn {
+    border-radius: 99px !important;
+    padding: 12px 22px !important;
+    font-size: 13px !important;
+  }
+}
+
+body.cb-landing .sticky-bar .sb-price b {
+  color: var(--cb-green) !important;
+}
+
+body.cb-landing .sticky-bar .sb-price span {
+  color: var(--cb-muted) !important;
+}
+
+/* Sale2/Sale3 mobile sticky bar */
+body.cb-landing .sticky {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid var(--cb-line) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Pay Modal */
+body.cb-landing .modal {
+  border-radius: 22px !important;
+  border: 1px solid var(--cb-line) !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+/* ==========================================================================
+   EDITORIAL PAGES (blog/, 19 blog posts, 6 smoothie category hubs)
+   Matches CravBook about.html single-card reading layout on #f5f7f0 sage.
+   ========================================================================== */
+
+body.cb-editorial {
+  background: var(--cb-sage) !important;
+  color: var(--cb-ink-alt) !important;
+  line-height: 1.7 !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+body.cb-editorial header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--cb-line-soft) !important;
+  padding: 0 !important;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(14px);
+}
+
+body.cb-editorial header .wrap {
+  max-width: min(var(--cb-max), calc(100% - 40px)) !important;
+  height: 70px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 0 !important;
+}
+
+body.cb-editorial .brand {
+  font-family: var(--cb-serif-logo) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 18px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--cb-ink-alt) !important;
+  text-decoration: none !important;
+  justify-self: center;
+  white-space: nowrap;
+}
+
+body.cb-editorial .brand span {
+  color: var(--cb-emerald) !important;
+}
+
+body.cb-editorial .cb-ed-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-self: start;
+}
+
+body.cb-editorial .cb-ed-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cb-muted-nav);
+  text-decoration: none;
+}
+
+body.cb-editorial .cb-ed-links a:hover {
+  color: var(--cb-green);
+}
+
+body.cb-editorial .cb-ed-cta {
+  justify-self: end;
+  background: var(--cb-green);
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: var(--cb-radius-btn);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.cb-editorial .cb-ed-cta:hover {
+  background: var(--cb-green-hov);
+}
+
+@media (max-width: 720px) {
+  body.cb-editorial header .wrap {
+    height: 62px;
+    grid-template-columns: 1fr auto;
+    max-width: calc(100% - 32px) !important;
+  }
+  body.cb-editorial .cb-ed-links {
+    display: none;
+  }
+  body.cb-editorial .brand {
+    justify-self: start;
+    font-size: 14px !important;
+    letter-spacing: 0.10em !important;
+  }
+}
+
+body.cb-editorial main.wrap,
+body.cb-editorial main {
+  max-width: 780px !important;
+  margin: 34px auto 48px !important;
+  padding: 40px 38px !important;
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  box-shadow: var(--cb-shadow-card) !important;
+}
+
+@media (max-width: 640px) {
+  body.cb-editorial main.wrap,
+  body.cb-editorial main {
+    margin: 18px 14px 32px !important;
+    padding: 26px 20px !important;
+    border-radius: 16px !important;
+  }
+}
+
+body.cb-editorial .hero {
+  padding: 0 0 20px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+body.cb-editorial .hero img {
+  border-radius: 16px !important;
+  border: 1px solid var(--cb-line-soft);
+}
+
+body.cb-editorial h1 {
+  color: var(--cb-green) !important;
+  font-size: clamp(28px, 4vw, 38px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+}
+
+body.cb-editorial h2,
+body.cb-editorial h2.section {
+  color: var(--cb-green) !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  border-top: 1px solid var(--cb-line-soft) !important;
+  padding-top: 22px !important;
+  margin-top: 32px !important;
+}
+
+body.cb-editorial h3 {
+  color: var(--cb-ink-alt) !important;
+  font-weight: 700 !important;
+}
+
+body.cb-editorial p,
+body.cb-editorial li {
+  color: #3d4a41;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+body.cb-editorial .lede {
+  color: var(--cb-muted-sage) !important;
+  font-size: 16.5px !important;
+}
+
+body.cb-editorial .meta,
+body.cb-editorial .post-card .meta {
+  color: #78847b !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body.cb-editorial a:not(.cta):not(.cb-ed-cta):not(.brand) {
+  color: var(--cb-emerald);
+}
+
+body.cb-editorial .post-card,
+body.cb-editorial .recipe-card,
+body.cb-editorial .recipe,
+body.cb-editorial .note,
+body.cb-editorial .related {
+  background: var(--cb-sage) !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 16px !important;
+  padding: 22px 24px !important;
+  box-shadow: none !important;
+}
+
+body.cb-editorial .post-card {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+body.cb-editorial .post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cb-emerald-soft) !important;
+  box-shadow: var(--cb-shadow-sm) !important;
+}
+
+body.cb-editorial .post-card h2 {
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+body.cb-editorial .post-card h2 a {
+  color: var(--cb-green) !important;
+}
+
+body.cb-editorial .nutrition {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 10px !important;
+  color: var(--cb-muted-sage) !important;
+}
+
+body.cb-editorial .chapters a {
+  background: var(--cb-sage) !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 12px !important;
+  color: var(--cb-green) !important;
+  font-weight: 700 !important;
+  transition: all 0.16s ease;
+}
+
+body.cb-editorial .chapters a:hover {
+  background: var(--cb-mint) !important;
+  border-color: var(--cb-emerald-soft) !important;
+}
+
+body.cb-editorial .cta {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  padding: 14px 26px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(29, 74, 46, 0.22) !important;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+body.cb-editorial .cta:hover {
+  background: var(--cb-green-hov) !important;
+  transform: translateY(-1px);
+}
+
+body.cb-editorial .related a {
+  border-bottom-color: var(--cb-line-soft) !important;
+}
+
+body.cb-editorial .back {
+  color: var(--cb-emerald) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+body.cb-editorial footer {
+  background: var(--cb-green) !important;
+  color: #d2ddd2 !important;
+  border-top: none !important;
+  margin: 0 !important;
+  padding: 30px 20px !important;
+  text-align: center;
+  font-size: 13.5px !important;
+}
+
+body.cb-editorial footer.wrap {
+  max-width: 100% !important;
+}
+
+body.cb-editorial footer a {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   DOWNLOAD PAGE (download/index.html)
+   ========================================================================== */
+
+body.cb-download {
+  background: var(--cb-sage) !important;
+  color: var(--cb-ink-alt) !important;
+}
+
+body.cb-download header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--cb-line-soft) !important;
+}
+
+body.cb-download .brand {
+  font-family: var(--cb-serif-logo) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--cb-ink-alt) !important;
+}
+
+body.cb-download .private-tag {
+  background: var(--cb-mint) !important;
+  color: var(--cb-green) !important;
+  border: 1px solid rgba(46, 158, 107, 0.35) !important;
+  border-radius: 999px !important;
+}
+
+body.cb-download .dl-card,
+body.cb-download .key-card {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cb-shadow-card) !important;
+}
+
+body.cb-download .dl-top {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+}
+
+body.cb-download .confirm-badge {
+  background: var(--cb-mint) !important;
+  color: var(--cb-emerald) !important;
+}
+
+body.cb-download .btn-cta {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px rgba(29, 74, 46, 0.22) !important;
+}
+
+body.cb-download .btn-cta:hover {
+  background: var(--cb-green-hov) !important;
+}
+
+body.cb-download .btn-ghost {
+  border-color: var(--cb-line-soft) !important;
+  color: var(--cb-green) !important;
+  border-radius: 12px !important;
+}
+
+body.cb-download footer {
+  background: var(--cb-green) !important;
+  color: #d2ddd2 !important;
+  border-top: none !important;
+}
+
+body.cb-download footer a {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   ADMIN PAGE (admin/index.html)
+   ========================================================================== */
+
+body.cb-admin {
+  background: var(--cb-sage) !important;
+  color: var(--cb-ink-alt) !important;
+}
+
+body.cb-admin h1,
+body.cb-admin h2 {
+  color: var(--cb-green) !important;
+}
+
+body.cb-admin .card,
+body.cb-admin .setup,
+body.cb-admin .gatebox {
+  background: #ffffff !important;
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cb-shadow-card) !important;
+}
+
+body.cb-admin .card.live {
+  border-color: var(--cb-emerald-soft) !important;
+  background: var(--cb-mint) !important;
+}
+
+body.cb-admin .tag {
+  background: var(--cb-emerald) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+body.cb-admin button {
+  border-radius: 10px !important;
+  border-color: var(--cb-line-soft) !important;
+  font-weight: 700 !important;
+}
+
+body.cb-admin button.primary {
+  background: var(--cb-green) !important;
+  border-color: var(--cb-green) !important;
+  color: #ffffff !important;
+}
+
+body.cb-admin button.primary:hover {
+  background: var(--cb-green-hov) !important;
+}
+
+body.cb-admin a.prev {
+  color: var(--cb-emerald) !important;
+  font-weight: 600 !important;
+}
+
+body.cb-admin #gate {
+  background: var(--cb-sage) !important;
+}
+
+body.cb-admin .setup input,
+body.cb-admin .gatebox input {
+  border: 1px solid var(--cb-line-soft) !important;
+  border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Visual Verification Polish Fixes
+   ========================================================================== */
+
+/* 1. Align hero grid to top so book cover sits prominently above the fold */
+body.cb-landing .hero {
+  overflow: clip !important;
+}
+
+body.cb-landing .hero-grid {
+  align-items: start !important;
+}
+
+@media (min-width: 901px) {
+  body.cb-landing .hero-visual {
+    margin-top: 8px;
+  }
+}
+
+/* 2. Hide legacy corner price pill on hero frames that carry CravBook badges */
+body.cb-landing .hero-visual .float-price,
+body.cb-landing .cb-hero-badges .float-price {
+  display: none !important;
+}
+
+/* 3. Keep FREE bonus pills compact and vertically centered in #price stack */
+body.cb-landing .stack-row {
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+body.cb-landing .stack-row.free .val,
+body.cb-landing .stack-row .val {
+  flex-shrink: 0 !important;
+  align-self: center !important;
+  height: auto !important;
+}
+
+body.cb-landing .stack-row.free .val {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 12px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.05em !important;
+  white-space: nowrap !important;
+}
+
+/* 4. Crisp contrast on sale4 dark forest-green sections & final CTA */
+body.cb-landing section.sec-green {
+  background: var(--cb-green) !important;
+  color: #e6ede4 !important;
+}
+
+body.cb-landing section.sec-green h2,
+body.cb-landing section.sec-green h3,
+body.cb-landing section.final h2 {
+  color: #ffffff !important;
+}
+
+body.cb-landing section.sec-green em,
+body.cb-landing section.sec-green .goldem,
+body.cb-landing section.sec-green .eyebrow,
+body.cb-landing section.final em,
+body.cb-landing section.final .kicker {
+  color: #cde6d6 !important;
+}
+
+body.cb-landing section.sec-green .btn,
+body.cb-landing section.sec-green a.btn:not(.btn-ghost):not(.hc-arrow):not(.car-arrow):not(.cw-arrow):not(.vr-arrow),
+body.cb-landing section.final .btn,
+body.cb-landing section.final a.btn:not(.btn-ghost):not(.hc-arrow):not(.car-arrow):not(.cw-arrow):not(.vr-arrow) {
+  background: #ffffff !important;
+  color: var(--cb-green) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.cb-landing section.sec-green .btn:hover,
+body.cb-landing section.sec-green a.btn:not(.btn-ghost):hover,
+body.cb-landing section.final .btn:hover,
+body.cb-landing section.final a.btn:not(.btn-ghost):hover {
+  background: var(--cb-cream-btn) !important;
+  color: var(--cb-green) !important;
+}
+
+body.cb-landing section.sec-green .prod-card a.btn:not(.btn-ghost):not(.hc-arrow):not(.car-arrow):not(.cw-arrow):not(.vr-arrow),
+body.cb-landing section.sec-green .prod-card .btn {
+  background: var(--cb-green) !important;
+  color: #ffffff !important;
+  border-color: var(--cb-green) !important;
+}
+
+body.cb-landing section.sec-green .guar-badge {
+  background: #ffffff !important;
+  color: var(--cb-green) !important;
+  border: 3px solid var(--cb-emerald-soft) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+body.cb-landing section.final .pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+body.cb-landing section.final .stars {
+  color: var(--cb-star) !important;
+}
+
+/* 5. Ensure category & blog footer paragraphs stay light on dark forest green */
+body.cb-editorial footer p,
+body.cb-editorial footer span,
+body.cb-editorial footer div {
+  color: #d2ddd2 !important;
+}
+
+body.cb-editorial footer a {
+  color: #ffffff !important;
+}
+
+/* 6. Centered floating glass pill for sale2/sale3 .sticky bar on desktop */
+@media (min-width: 681px) {
+  body.cb-landing .sticky {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) !important;
+    width: min(640px, calc(100% - 36px)) !important;
+    border-radius: 99px !important;
+    border: 1px solid var(--cb-line) !important;
+    box-shadow: var(--cb-shadow-float) !important;
+    padding: 10px 14px 10px 24px !important;
+    justify-content: space-between !important;
+  }
+  body.cb-landing .sticky .btn {
+    border-radius: 99px !important;
+    padding: 11px 22px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* 7. Extra footer clearance so floating sticky bar never obscures text */
+body.cb-landing footer {
+  padding-bottom: 112px !important;
+}
+
