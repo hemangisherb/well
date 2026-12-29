@@ -12,22 +12,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .wrap{max-width:640px;margin:0 auto}
 h1{font-size:24px;margin-bottom:4px}
 .sub{color:#555;font-size:14.5px;margin-bottom:22px}
-.current{background:#fff;border:2px solid #1b7a3d;border-radius:14px;padding:16px 18px;margin-bottom:20px;font-size:16px}
-.current b{color:#145c2e}
+.current{background:#fff;border:2px solid #0e8a5f;border-radius:14px;padding:16px 18px;margin-bottom:20px;font-size:16px}
+.current b{color:#1d4a2e}
 .card{background:#fff;border:1px solid #e3e9e4;border-radius:14px;padding:18px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
 .card .info{flex:1}
 .card .info b{font-size:17px;display:block}
 .card .info span{font-size:13.5px;color:#555}
-.card .tag{font-size:11px;font-weight:800;letter-spacing:1px;background:#e8f7ec;color:#145c2e;padding:3px 10px;border-radius:12px;display:none}
+.card .tag{font-size:11px;font-weight:800;letter-spacing:1px;background:#e8f7ec;color:#1d4a2e;padding:3px 10px;border-radius:12px;display:none}
 .card.live .tag{display:inline-block}
 .btnrow{display:flex;gap:8px;flex-shrink:0}
 button{cursor:pointer;border-radius:10px;font-weight:700;font-size:14px;padding:11px 16px;border:1px solid #d5dcd6;background:#fff}
-button.primary{background:#ff6b35;border-color:#ff6b35;color:#fff}
+button.primary{background:#1d4a2e;border-color:#1d4a2e;color:#fff}
 button.primary:disabled{background:#ccc;border-color:#ccc}
 button.linkbtn{background:#fff}
-a.prev{font-size:13px;color:#1b7a3d;text-decoration:none}
+a.prev{font-size:13px;color:#0e8a5f;text-decoration:none}
 .status{margin-top:16px;font-size:14.5px;min-height:24px}
-.status.ok{color:#145c2e;font-weight:700}
+.status.ok{color:#1d4a2e;font-weight:700}
 .status.err{color:#b3261e;font-weight:700}
 .status.busy{color:#555}
 .setup{background:#fff;border:1px solid #e3e9e4;border-radius:14px;padding:18px;margin-top:26px}
@@ -48,8 +48,9 @@ code{background:#eef2ee;padding:2px 6px;border-radius:6px;font-size:13px}
 #app.hidden{display:none}
 .lockbtn{margin-top:18px;font-size:12.5px;color:#777;background:none;border:none;text-decoration:underline;padding:4px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/cravbook-theme.css?v=1"/>
 </head>
-<body>
+<body class="cb-themed cb-admin">
 <div id="gate"><div class="gatebox"><h2>🔐 Admin Access</h2><p>Enter your access key to continue.</p><input type="password" id="gateKey" placeholder="Access key" autocomplete="off"><br><button class="primary" id="gateGo" style="width:100%">Unlock</button><div class="err" id="gateErr"></div></div></div>
 <div class="wrap hidden" id="app">
 <h1>⚙️ Homepage Admin</h1>
