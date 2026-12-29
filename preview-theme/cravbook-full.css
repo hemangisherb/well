@@ -211,9 +211,9 @@ header.site-hdr {
 .navcta:hover { background: var(--green-hov); transform: translateY(-1px); }
 @media (max-width: 900px) {
   .nav-links { display: none; }
-  .nav { grid-template-columns: auto 1fr; height: 64px; }
-  .logo { justify-self: start; font-size: 15px; letter-spacing: .10em; }
-  .navcta { padding: 10px 14px; font-size: 11px; }
+  .nav { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; height: 64px; }
+  .logo { justify-self: start; font-size: 14px; letter-spacing: .08em; }
+  .navcta { padding: 9px 13px; font-size: 10.5px; letter-spacing: .04em; }
 }
 
 /* 3. Marquee Ticker */
@@ -1228,7 +1228,7 @@ header.site-hdr {
   flex-wrap: wrap;
   justify-content: center;
   gap: 7px;
-  max-width: 300px;
+  max-width: 440px;
 }
 .carousel-dots button {
   width: 9px;
@@ -1259,8 +1259,8 @@ header.site-hdr {
 }
 @media (max-width: 680px) { .guarantee { flex-direction: column; align-items: flex-start; padding: 24px 20px; } }
 .seal {
-  width: 78px;
-  height: 78px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   border: 2.5px solid #1e7a46;
   color: #1e7a46;
@@ -1268,9 +1268,10 @@ header.site-hdr {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: .02em;
+  padding: 6px;
   text-transform: uppercase;
   text-align: center;
   line-height: 1.1;
@@ -1463,3 +1464,5 @@ footer {
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
 @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
 .contact-card { background: var(--sage); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+.inside-img.cover-fit { object-fit: contain; background: #f1e5d7; padding: 12px; }
